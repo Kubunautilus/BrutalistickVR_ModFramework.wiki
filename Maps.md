@@ -5,17 +5,13 @@ You can always check out the scene **CustomMapExample** found in the folder Cust
 3. Open the scene in the folder _ModMapFolder/Scene_. You can now start creating the level. I recommend using the blocks found in the _ModMapFolder/Resources/Prefabs_ folder to create most of it. Place these under at least one parent game object to make it easier to handle later on. You can use the **EnemyDimensions** from the _Modding/MapPrefabs_ folder to get a sense for the scale.<br><br>
 In case you want to use custom models, make sure to check out the [Using Custom Models](#using-custom-models) section below.
 <br><br>
-4. In the scene, on the game object **CustomMap** there is a component called **Mod Map Wrapper**. Navigate to your _ModMapFolder/Resources/ScriptableObjects_ folder and drag the CustomMapTemplate scriptable object to the **Mod Map Wrapper**'s **Map Scriptable Object** slot. Then change the **CustomMapTemplate** scriptable object's **Your Steam ID** to your Steam ID. The easiest way to find this is to use [SteamIDFinder](https://www.steamidfinder.com/) and look under steamID3, the numbers after "U:1:" are what we're looking for. Please note that this is a different number from your steamID64 that's displayed in the URL of your profile. This is to help prevent other users from downloading your mods and reuploading them under their own names.
-<br>
-
-![image](https://github.com/Kubunautilus/BrutalistickVR_ModFramework/assets/167565930/e48bdb96-7d69-4a5a-92d6-5b964dfd5766)
-<br>
-5. Once you've placed all the blocks that make up your level, open up the Modding Tools Tab from menu bar on top of the window. This contains multiple helper methods and buttons to organize the level for the mod loader.<br>
-
-![image](https://github.com/user-attachments/assets/ae11b690-b06c-43aa-a440-40a5fb840750)
-<br><br>
-Refer to the [Modding Tools Tab Cheat Sheet](#modding-tools-tab-cheat-sheet) for more information on this tab.
-<br><br>
+4. In the scene, on the game object **CustomMap** there is a component called **Mod Map Wrapper**. Navigate to your _ModMapFolder/Resources/ScriptableObjects_ folder and drag the CustomMapTemplate scriptable object to the **Mod Map Wrapper**'s **Map Scriptable Object** slot. Then change the **CustomMapTemplate** scriptable object's **Your Steam ID** to your Steam ID. The easiest way to find this is to use [SteamIDFinder](https://www.steamidfinder.com/) and look under steamID3, the numbers after "U:1:" are what we're looking for. Please note that this is a different number from your steamID64 that's displayed in the URL of your profile. This is to help prevent other users from downloading your mods and reuploading them under their own names.  
+![image](https://github.com/Kubunautilus/BrutalistickVR_ModFramework/assets/167565930/e48bdb96-7d69-4a5a-92d6-5b964dfd5766)  
+5. Once you've placed all the blocks that make up your level, open up the Modding Tools Tab from menu bar on top of the window. This contains multiple helper methods and buttons to organize the level for the mod loader.  
+![image](https://github.com/user-attachments/assets/ae11b690-b06c-43aa-a440-40a5fb840750)  
+  
+Refer to the [Modding Tools Tab Cheat Sheet](#modding-tools-tab-cheat-sheet) below for more information on this tab.  
+  
 6. Place the **MenuUIPlaceholder**, **WeaponWallPlaceholder **and **PlayerSpawnPoint **in your preferred spots on the level. Make sure to leave the names untouched and make sure all of them are direct children of the **CustomMap** object
 7. Under **CustomMap/SpawnPoints** game object, you can start copying and pasting the SpawnPoint (1) object to your preferred spots, just make sure they're above the ground. These will be the spawn points that enemies will randomly be spawned in. There's no limit to the amount of them but since the enemies will be spawned with a small offset from the spawn point anyway, there's no need to go crazy with the density of spawn points.
 8. Now select the **CustomMap/NavMeshSurface** game object and press the bake button. Check if the whole generated navigation mesh is actually connected and feasible. Particularly doorways and such. If not, try playing with the Voxel Size, lower values will give a higher resolution navigation mesh but consume more memory and take longer to bake.
