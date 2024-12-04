@@ -26,25 +26,22 @@ Now, these next steps are optional but go a long way to making your map look pre
 5. By default, it'll place the *.lighting file in the _ModMapFolder/Scene_ folder, make sure to move it into _ModMapFolder/Resources_ instead, otherwise the asset bundle will fail to build later on.
 
 ### Bundling Your Mod Up
-1. Select the _ModMapFolder/Scene_ folder in the asset browser and in the bottom right under the inspector, there is a menu called AssetBundle.<br>![image](https://github.com/Kubunautilus/BrutalistickVR_ModFramework/assets/167565930/2007ba4a-acc3-484b-b979-988986248e25)<br>
-2. Click on that and select New...<br>
-
-![image](https://github.com/Kubunautilus/BrutalistickVR_ModFramework/assets/167565930/005a68dc-18b6-479c-9634-762f25d166a9)<br>
+1. Select the _ModMapFolder/Scene_ folder in the asset browser and in the bottom right under the inspector, there is a menu called AssetBundle.  
+![image](https://github.com/Kubunautilus/BrutalistickVR_ModFramework/assets/167565930/2007ba4a-acc3-484b-b979-988986248e25)  
+2. Click on that and select New...  
+![image](https://github.com/Kubunautilus/BrutalistickVR_ModFramework/assets/167565930/005a68dc-18b6-479c-9634-762f25d166a9)  
 3. Name your mod. Make sure the Asset Bundle containing the folder _ModMapFolder/Scene_ has a name that contains the string "scene". It is highly recommended to put a little personal touch on it, like your username, since Asset Bundles with the same name will fail to load. For example, if you have two separate mods that are both named examplemapscene, it'll only load the first one in and the second will give an error. This issue can be minimized by naming your mod something like examplemap_scene_bykubunautilus.
 4. Repeat the same steps for the _ModMapFolder/Resources_ folder, this time making the sure the Asset Bundle's name contains the string "resources", such as examplemap_resources_bykubunautilus
-5. Select _Assets/Build Mod AssetBundles_
-    
-![image](https://github.com/Kubunautilus/BrutalistickVR_ModFramework/assets/167565930/818581de-09df-4806-a5a4-cc5feca5fe08)
-
+5. Select _Assets/Build Mod AssetBundles_  
+![image](https://github.com/Kubunautilus/BrutalistickVR_ModFramework/assets/167565930/818581de-09df-4806-a5a4-cc5feca5fe08)  
 6. It'll now build your mod Asset Bundles and place them into a folder called CreatedModBundles. You can right click on that folder and click Show in Explorer. Now create a new folder with the name of your mod, this is the name that will show up on the Upload to Steam Workshop menu in-game. Place the created mod bundle files (for example clubhammermod and clubhammermod.manifest) inside the folder. Now find your BRUTALISTICK VR directory and navigate to BRUTALISTICK VR/BrutalistickVR_Data/StreamingAssets/Mods and place the created mod folder inside. The mod files must be placed there as a folder, loose Asset Bundles will not be loaded. Before uploading it to Steam Workshop, you should add a thumbnail to that folder, either "preview.png" or "preview.jpg" (case-sensitive). Thumbnails can't be added manually from the workshop page but other screenshots can be, and the description and the name can be changed at will.
 7. Now the map should show up in the Sandbox mission menu once Modded Maps have been toggled on.
 
 ## Uploading to Steam Workshop
 
-1. The first step is to add the launch argument "-modding" to your install.<br>
-
-![image](https://github.com/Kubunautilus/BrutalistickVR_ModFramework/assets/167565930/3ea301fd-7abb-47fa-8d07-f9565576fb94)<br>
-1.b. If your map mod doesn't include a separate props Asset Bundle, the required data to upload the mod will not be loaded in until you load the map at least once. Before proceeding to the next step, load the map from the Sandbox menu and then return to the Main Hub.<br>
+1. The first step is to add the launch argument "-modding" to your install.  
+![image](https://github.com/Kubunautilus/BrutalistickVR_ModFramework/assets/167565930/3ea301fd-7abb-47fa-8d07-f9565576fb94)  
+1.b. If your map mod doesn't include a separate props Asset Bundle, the required data to upload the mod will not be loaded in until you load the map at least once. Before proceeding to the next step, load the map from the Sandbox menu and then return to the Main Hub.  
 2. In the Main Hub, there should be a new button on the Main Options menu called Enter Mod Workshop.
 3. If you entered your Steam ID correctly, the mods should show up in the place where the mission menu does in the base game. It might take some time to load it in, especially if you've already uploaded a mod before.
 4. If you've already uploaded a mod before, it'll show two options next to the mod, Upload as New or Upload as Update. Otherwise only the Upload as New button will be shown.
