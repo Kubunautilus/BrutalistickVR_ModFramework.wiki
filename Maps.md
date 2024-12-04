@@ -7,6 +7,7 @@ In case you want to use custom models, make sure to check out the [Using Custom 
 <br><br>
 4. In the scene, on the game object **CustomMap** there is a component called **Mod Map Wrapper**. Navigate to your _ModMapFolder/Resources/ScriptableObjects_ folder and drag the CustomMapTemplate scriptable object to the **Mod Map Wrapper**'s **Map Scriptable Object** slot. Then change the **CustomMapTemplate** scriptable object's **Your Steam ID** to your Steam ID. The easiest way to find this is to use [SteamIDFinder](https://www.steamidfinder.com/) and look under steamID3, the numbers after "U:1:" are what we're looking for. Please note that this is a different number from your steamID64 that's displayed in the URL of your profile. This is to help prevent other users from downloading your mods and reuploading them under their own names.
 <br>
+
 ![image](https://github.com/Kubunautilus/BrutalistickVR_ModFramework/assets/167565930/e48bdb96-7d69-4a5a-92d6-5b964dfd5766)
 5. Once you've placed all the blocks that make up your level, open up the Modding Tools Tab from menu bar on top of the window. This contains multiple helper methods and buttons to organize the level for the mod loader.<br>
 ![image](https://github.com/user-attachments/assets/ae11b690-b06c-43aa-a440-40a5fb840750)
@@ -28,7 +29,9 @@ Now, these next steps are optional but go a long way to making your map look pre
 
 ### Bundling Your Mod Up
 1. Select the _ModMapFolder/Scene_ folder in the asset browser and in the bottom right under the inspector, there is a menu called AssetBundle.<br>![image](https://github.com/Kubunautilus/BrutalistickVR_ModFramework/assets/167565930/2007ba4a-acc3-484b-b979-988986248e25)<br>
-2. Click on that and select New...<br>![image](https://github.com/Kubunautilus/BrutalistickVR_ModFramework/assets/167565930/005a68dc-18b6-479c-9634-762f25d166a9)<br>
+2. Click on that and select New...<br>
+
+![image](https://github.com/Kubunautilus/BrutalistickVR_ModFramework/assets/167565930/005a68dc-18b6-479c-9634-762f25d166a9)<br>
 3. Name your mod. Make sure the Asset Bundle containing the folder _ModMapFolder/Scene_ has a name that contains the string "scene". It is highly recommended to put a little personal touch on it, like your username, since Asset Bundles with the same name will fail to load. For example, if you have two separate mods that are both named examplemapscene, it'll only load the first one in and the second will give an error. This issue can be minimized by naming your mod something like examplemap_scene_bykubunautilus.
 4. Repeat the same steps for the _ModMapFolder/Resources_ folder, this time making the sure the Asset Bundle's name contains the string "resources", such as examplemap_resources_bykubunautilus
 5. Select _Assets/Build Mod AssetBundles_
