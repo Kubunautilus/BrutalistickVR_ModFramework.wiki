@@ -1,18 +1,21 @@
-## Creating a Melee Weapon
+## Creating a Custom Map
 You can always check out the scene **CustomMapExample** found in the folder CustomMapExample/Scene if you need a reference for the steps. Or you can just copy the whole folder and start replacing things in there.
 1. Copy the folder **ModMapTemplate** from the folder **Modding**. This will be referenced as _ModMapFolder_ further in the tutorial. Inside that folder are two folders, Resources and Scene. The Resources folder is where you'll be placing all the assets that are needed for your mod to work and it also contains a few basic materials and blocks for building your map. Everything that the map uses (textures, materials, models, etc.) should be contained in this folder. The scene folder should only contain that single scene and nothing else.
 2. Rename the **ModMapTemplate** folder to your preferred name but this is mostly for your own convenience so you can easily find it.
-3. Open the scene in the folder _ModMapFolder/Scene_. You can now start creating the level. I recommend using the blocks found in the _ModMapFolder/Resources/Prefabs_ folder to create most of it.<br><br>
+3. Open the scene in the folder _ModMapFolder/Scene_. You can now start creating the level. I recommend using the blocks found in the _ModMapFolder/Resources/Prefabs_ folder to create most of it. Place these under at least one parent game object to make it easier to handle later on. You can use the **EnemyDimensions** from the _Modding/MapPrefabs_ folder to get a sense for the scale.<br><br>
 In case you want to use custom models, make sure to check out the [Using Custom Models](#using-custom-models) section below.
 <br><br>
-4. To support slicing for sharp weapons, you should add a **SlicePlane** from the Modding folder as a direct child of the weapon. You can temporarily enable the Mesh Renderer on the **SlicePlane** object to see where you should place it but make sure to disable it again once it's in place. You also need to add **Trigger Colliders** on the side(s) of the blade where slicing can take place. Only those body parts can be sliced that are in the trigger at the time of impact. Try not to make the trigger too large as that can cause slices even if you hit them with the side of the blade.
-5. To support stabbing for sharp weapons, add the **StabLine** prefab from the Modding folder as a direct child of the weapon and position **StabTip** and **StabBase** to the tip of the stabber and the base of the stabber respectively. You also have to add an extra collider (preferably sphere or capsule) to the tip of the weapon on a new child game object and add that to the **Melee Weapon Wrapper** script's **Stabbing Colliders**.
-6. For grabbing, add the **GrabPoints** prefab and the **GrabTopAndBottom** prefab from the **Modding** folder as direct childs of the weapon. Position the **GrabTopAndBottom** children to the top and bottom of the handle, this will allow grabbing and sliding the weapon anywhere between those two points. The center point between those will be used as the grab point when you remove the item from a socket or force grab it. You will also have to add the colliders that will be used for detecting a grab to the **Melee Weapon Wrapper** script's **Colliders For Detecting Grabs**, otherwise the weapon can't be picked up. This can be bypassed by placing the grabbable collider on the same game object as the **Melee Weapon Wrapper**.
-7. Create a new **MeleeScriptableObject** in the _ModWeaponFolder_
-   ![image](https://github.com/Kubunautilus/BrutalistickVR_ModFramework/assets/167565930/eb45e51e-4d29-4114-a587-cb9924c1436c)
-8. The first thing you'll want to do is find and enter your Steam User ID. The easiest way to do this is to use [SteamIDFinder](https://www.steamidfinder.com/) and look under steamID3, the numbers after "U:1:" are what we're looking for. Please note that this is a different number from your steamID64 that's displayed in the URL of your profile. This is to help prevent other users from downloading your mods and reuploading them under their own names.
-
+4. In the scene, on the game object **CustomMap** there is a component called **Mod Map Wrapper**. Navigate to your _ModMapFolder/Resources/ScriptableObjects_ folder and drag the CustomMapTemplate scriptable object to the **Mod Map Wrapper**'s **Map Scriptable Object** slot. Then change the **CustomMapTemplate** scriptable object's **Your Steam ID** to your Steam ID. The easiest way to find this is to use [SteamIDFinder](https://www.steamidfinder.com/) and look under steamID3, the numbers after "U:1:" are what we're looking for. Please note that this is a different number from your steamID64 that's displayed in the URL of your profile. This is to help prevent other users from downloading your mods and reuploading them under their own names.
+<br>
 ![image](https://github.com/Kubunautilus/BrutalistickVR_ModFramework/assets/167565930/e48bdb96-7d69-4a5a-92d6-5b964dfd5766)
+5. Once you've placed all the blocks that make up your level, open up the Modding Tools Tab from menu bar on top of the window. This contains multiple helper methods and buttons to organize the level for the mod loader.<br>
+![image](https://github.com/user-attachments/assets/ae11b690-b06c-43aa-a440-40a5fb840750)
+<br><br>
+Refer to the [Modding Tools Tab Cheat Sheet](#modding-tools-tab-cheat-sheet) for more information on this tab.
+<br><br>
+6. Place the **MenuUIPlaceholder**, **WeaponWallPlaceholder **and **PlayerSpawnPoint **in your preferred spots on the level. Make sure to leave the names untouched and make sure all of them are direct children of the **CustomMap** object
+7. Under **CustomMap/SpawnPoints** game object, you can start copying and pasting the SpawnPoint (1) object to your preferred spots, just make sure they're above the ground. These will be the spawn points that enemies will randomly be spawned in. There's no limit to the amount of them but since the enemies will be spawned with a small offset from the spawn point anyway, there's no need to go crazy with the density of spawn points.
+8. Now select the **CustomMap/NavMeshSurface** game object and press the bake button.
 
 9. Enter all the other parameters, the default values ought to be a pretty good starting point.
 10. The **Hit Sounds Type** governs whether the weapon is made out of one material or two. For example, a crowbar would use a single material and only have one set of impact sound effects. A hammer with a wooden handle would have two, one for the metal impact and the other for wooden impact sounds. However, the **Double Material** type limits the amount of different tags you can have to two. A third tag will not produce impact sounds.
@@ -47,3 +50,33 @@ Clicking Upload as Update will then give you the next page where you can choose 
 
 **WARNING!!! Using huge models as the whole terrain or even the whole map as a lot of games do, is nearly impossible. Due to the way the blood painting works, every model generates its own secondary texture and the larger the model, the worse the blood painting performance gets and eventually, the blood will just be really low resolution and stretched out if it even displays in the first place.**<br>
 When using custom models, make sure to enable Read/Write and Generate Lightmap UVs in the model import settings. This ensures that blood painting and decals work properly.
+
+## Modding Tools Tab Cheat Sheet
+
+### Change Selected Objects to Dirt
+This option changes all selected objects to be considered as Dirt when the mod is loaded.
+
+### Change Selected Objects to Concrete
+This option changes all selected objects to be considered as Concrete when the mod is loaded.
+
+### Change Selected Objects to Metal
+This option changes all selected objects to be considered as Metal when the mod is loaded.
+
+### Change Selected Objects to Wood
+This option changes all selected objects to be considered as Wood when the mod is loaded.
+
+### Change Selected Objects to Glass
+This option changes all selected objects to be considered as Glass when the mod is loaded.
+
+### The Parent to Look Up Child Materials For
+When the button **Try to Set Parent According to Material Name** is pressed, look through all the child objects of this to try and automatically set the Material type for the mod loader.
+### Extra Material Names For Object Types
+The string that the **Try to Set Parent According to Material Name** should search for in addition to the preset strings. For example, if you want materials with the string "monitor" in them to be considered as Glass, just add the string "monitor" under **Glass Material Names**
+### Try to Set Parent According to Material Name
+Tries to automatically set object Material type according to preset strings and the strings defined under the **Extra Material Names For Object Types** tab
+### Hide Object in Editor After Setting Material
+Should objects be hidden from view once their material has been set using the Map Modding Tools. Usually this is not needed for handcrafted levels but in case of imported maps, which might have hundreds of materials, it can be simpler to just hide objects that already have a material assigned so you can keep setting material types until there are no more visible objects.
+### Automatically Add Mesh Collider
+Should a mesh collider be automatically added once the material type has been assigned. Can be simpler for imported maps but is unnecessary for levels made from the premade building blocks. Keep in mind that large amounts of non-convex mesh colliders can be detrimental to performance so this option is quick a way to divide your FPS for large levels.
+### Set All Objects With Same Material
+When one selected object has its material type assigned, search for all objects with the same material and assign those to the same material type.
