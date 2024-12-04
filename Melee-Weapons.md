@@ -1,4 +1,3 @@
-# BRUTALISTICK VR Official Modding Framework
 ## Creating a Melee Weapon
 Open the **ModdingScene** from the folder **Scenes**. There are two example weapons, one is the club hammer from the base game recreated using the modding framework with blunt settings. The second is a new long dagger created from scratch using the framework with sharp settings. You can always reference these or build a new weapon using these as a base.
 1. Create a new folder (this will be referenced as _ModWeaponFolder_ further in the tutorial) where you'll be placing all the assets that are needed for your mod to work. Everything that the weapon prefab uses should be contained in this folder. Examples of this setup in the included project are the folders LongDagger and ClubHammer. It is more memory friendly to create multiple weapons in one mod if they have at least one overlapping asset (Texture, Material, Model, Audio), otherwise it'll load both instances of the asset into memory.
