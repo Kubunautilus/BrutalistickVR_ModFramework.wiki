@@ -1,5 +1,5 @@
 ## Getting Started
-1. Install Unity on your PC, the current version used by the game is 6000.0.26f1 LTS although if all the required packages exist on your current Unity version, those _should_ work just as well.
+1. Install Unity on your PC, the current version used by the game is 6000.0.26f1 LTS although if all the required packages exist on your current Unity version, other versions _should_ work just as well.
 2. Create a new project, preferably with the Universal 3D template, although you can just manually add the Universal RP package from the Package Manager after launching the project.
 3. Download the BrutalistickVRModdingFramework.unitypackage and import it by dragging and dropping it into the open project or just double clicking the file.
 4. Make sure that under the Edit\Project Settings\Graphics Settings tab the Scriptable Render Pipeline Settings are set to URP-Brutalistick.  
