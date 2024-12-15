@@ -18,7 +18,8 @@ For glass objects, you have to set the layer to **7: Glass**. Glass uses a diffe
   
 6. Place the **MenuUIPlaceholder**, **WeaponWallPlaceholder** and **PlayerSpawnPoint** in your preferred spots on the level. Make sure to leave the names untouched and make sure all of them are direct children of the **CustomMap** object
 7. Under **CustomMap/SpawnPoints** game object, you can start copying and pasting the SpawnPoint (1) object to your preferred spots, just make sure they're above the ground. These will be the spawn points that enemies will randomly be spawned in. There's no limit to the amount of them but since the enemies will be spawned with a small offset from the spawn point anyway, there's no need to go crazy with the density of spawn points.
-8. Now select the **CustomMap/NavMeshSurface** game object and press the bake button. Check if the whole generated navigation mesh is actually connected and feasible. Particularly doorways and such. If not, try playing with the Voxel Size, lower values will give a higher resolution navigation mesh but consume more memory and take longer to bake.
+8. Now select the **CustomMap/NavMeshSurface** game object and press the bake button. Check if the whole generated navigation mesh is actually connected and feasible. Particularly doorways and such. If not, try playing with the Voxel Size, lower values will give a higher resolution navigation mesh but consume more memory and take longer to bake. Once you're satisfied with your result, navigate to the _ModMapFolder/Scene_ folder and inside, there should be another folder with your scene's name. Copy the resulting nav mesh from there into your _ModMapFolder/Resources_ folder. Otherwise the asset bundle will fail to build later on.
+
 
 ### Lighting
 Now, these next steps are optional but go a long way to making your map look pretty with much better lighting all around.
@@ -28,6 +29,10 @@ Now, these next steps are optional but go a long way to making your map look pre
 ![image](https://github.com/user-attachments/assets/c57b10ec-5281-4f41-b233-16808773480a)
 4. Click the **Generate Lighting** button and wait for it to finish.
 5. By default, it'll place the *.lighting file in the _ModMapFolder/Scene_ folder, make sure to move it into _ModMapFolder/Resources_ instead, otherwise the asset bundle will fail to build later on.
+
+
+### Using Props
+To use any props you've created according to the [Props section](https://github.com/Kubunautilus/BrutalistickVR_ModFramework/wiki/Props) in your maps, all you have to do is just place the prop prefab into the map. If you want the props you've used in this map to be spawnable using the Spawn Gun, just place them in a new folder _ModMapFolder/Props_ and bundle them up separately. Otherwise they'll only be loaded into your map.
 
 ### Bundling Your Mod Up
 1. Select the _ModMapFolder/Scene_ folder in the asset browser and in the bottom right under the inspector, there is a menu called AssetBundle.  
