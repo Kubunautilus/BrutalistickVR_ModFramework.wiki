@@ -12,7 +12,6 @@ For Deformable Props, your model should be properly set up as well. Since deform
 6. Breakable Prop and Deformable Prop require more info. Hover over each of the field texts to get more info about what each value does.
 7. Each of these scriptable objects has a field _Your Steam ID_.  Change the scriptable object's **Your Steam ID** to your Steam ID. The easiest way to find this is to use [SteamIDFinder](https://www.steamidfinder.com/) and look under steamID3, the numbers after "U:1:" are what we're looking for. Please note that this is a different number from your steamID64 that's displayed in the URL of your profile. This is to help prevent other users from downloading your mods and reuploading them under their own names.  
 ![image](https://github.com/Kubunautilus/BrutalistickVR_ModFramework/assets/167565930/e48bdb96-7d69-4a5a-92d6-5b964dfd5766)  
-8. 
 
 
 ### Bundling Your Mod Up
