@@ -6,8 +6,11 @@
 ![image](https://github.com/Kubunautilus/BrutalistickVR_ModFramework/assets/167565930/b2be9307-ca0f-4d35-8e71-698ba63abe9e)
 ## Sanity Check
 Make sure the following Packages are installed and imported into the project.<br>
-![image](https://github.com/user-attachments/assets/8c255bd1-4ee4-484e-b5b9-50a1842bc96c)<br>
-![image](https://github.com/user-attachments/assets/c99ffd88-d827-46b5-8ec2-49ece13276b4)<br><br>
+![image](https://github.com/user-attachments/assets/8c255bd1-4ee4-484e-b5b9-50a1842bc96c)  
+![image](https://github.com/user-attachments/assets/c99ffd88-d827-46b5-8ec2-49ece13276b4)  
+![image](https://github.com/user-attachments/assets/69eba1d8-77b4-4e84-926d-f716c520c0d3)  
+
 And for map modding this as well
-<br><br>
+  
+  
 ![image](https://github.com/user-attachments/assets/abda87b2-16ef-4479-a011-549839814609)
