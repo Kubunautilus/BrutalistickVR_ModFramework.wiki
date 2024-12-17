@@ -3,7 +3,7 @@ You can always check out the props used in **CustomMapExample** found in the fol
 1. Create a new folder that will contain all the required files for your prop (textures, materials, models, etc.).
 2. Create a new empty parent object in the scene, either the Scenes/ModdingScene or your own scene.
 3. Add a Mod Prop Wrapper script to the parent object.
-4. Make sure to enable **Read/Write** and **Generate Lightmap UVs** in the model import settings. This ensures that blood painting and decals work properly. Then you can add your model as a child to the parent object.
+4. Make sure to enable **Read/Write** and **Generate Lightmap UVs** in the model import settings. This ensures that blood painting, decals, deformation, and breaking work properly. Then you can add your model as a child to the parent object.
 5. Add the components you want to the child object. At the very least, it should have a Rigidbody and at least one Collider component. Keep in mind that using a Mesh Collider only works with the Convex checkbox checked for dynamic rigidbodies. Although all base Unity components ought to work, different joints, Audio Sources and such.
 5. Create a new folder in your prop folder called ScriptableObjects and create a Scriptable Object that will contain the info about the prop in there and drag it into the corresponding slot on the Mod Prop Wrapper script.  
 ![image](https://github.com/user-attachments/assets/5b9641dd-fe16-4a71-aa67-7951a097b99f)  
