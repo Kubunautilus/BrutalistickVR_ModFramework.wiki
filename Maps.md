@@ -61,7 +61,8 @@ Clicking Upload as Update will then give you the next page where you can choose 
 
 ## Using Custom Models
 
-**WARNING!!! Using huge models as the whole terrain or even the whole map as a lot of games do, is nearly impossible. Due to the way the blood painting works, every model generates its own secondary texture and the larger the model, the worse the blood painting performance gets and eventually, the blood will just be really low resolution and stretched out if it even displays in the first place.**<br>
+**WARNING!!! Using huge models as the whole terrain or even the whole map as a lot of games do, is nearly impossible. Due to the way the blood painting works, every model generates its own secondary texture and the larger the model, the worse the blood painting performance gets and eventually, the blood will just be really low resolution and stretched out if it even displays in the first place.**  
+  
 When using custom models, make sure to enable Read/Write and Generate Lightmap UVs in the model import settings. This ensures that blood painting and decals work properly.
 
 ## Modding Tools Tab Cheat Sheet
